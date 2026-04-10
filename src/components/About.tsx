@@ -48,12 +48,23 @@ export default function About({ id }: { id?: string }) {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <button className="w-full sm:w-auto px-7 py-3 bg-gradient-to-r from-[#906cfc] to-[#6d96ff] text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-opacity">
-                Download CV
-              </button>
-              <Link href="/contact" className="w-full sm:w-auto px-7 py-3 bg-[#1A1A22] text-white text-center text-sm font-semibold rounded-lg hover:bg-[#22222D] transition-colors">
+              <a 
+                href={process.env.NEXT_PUBLIC_RESUME_LINK || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-7 py-3 bg-gradient-to-r from-[#906cfc] to-[#6d96ff] text-white text-center text-sm font-semibold rounded-lg hover:opacity-90 transition-opacity inline-flex justify-center items-center gap-2"
+              >
+                View Resume
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
+              <button 
+                onClick={() => {
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="w-full sm:w-auto px-7 py-3 bg-[#1A1A22] text-white text-center text-sm font-semibold rounded-lg hover:bg-[#22222D] transition-colors cursor-pointer"
+              >
                 Contact Me
-              </Link>
+              </button>
             </div>
           </motion.div>
 

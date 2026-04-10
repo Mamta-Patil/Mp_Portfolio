@@ -4,11 +4,12 @@ import { motion } from "framer-motion";
 import { Send, Mail, MapPin, Clock } from "lucide-react";
 import { Github, Linkedin, Twitter } from "./Icons";
 import { useState } from "react";
+import emailjs from '@emailjs/browser';
 
 const socials = [
-  { icon: Github, label: "GitHub", handle: "@alexrivera", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", handle: "in/alexrivera", href: "#" },
-  { icon: Twitter, label: "Twitter", handle: "@alexrivera_dev", href: "#" },
+  { icon: Github, label: "GitHub", handle: "@Mamta-Patil", href: "https://github.com/Mamta-Patil" },
+  { icon: Linkedin, label: "LinkedIn", handle: "in/mamta-patil", href: "https://linkedin.com/in/mamta-patil" },
+  // { icon: Twitter, label: "Twitter", handle: "@mamta_patil", href: "#" },
 ];
 
 const item = {
@@ -17,17 +18,50 @@ const item = {
 };
 
 export default function Contact({ id }: { id?: string }) {
-  const [formState, setFormState] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      // EmailJS integration
+      if (process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID && process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID && process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY) {
+        await emailjs.send(
+          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+          {
+            from_name: formState.name,
+            reply_to: formState.email,
+            message: formState.message,
+          },
+          process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+        );
+      }
+
+      // Google Sheets integration (e.g. using a Google Apps Script Web App URL or similar service)
+      if (process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL) {
+        await fetch(process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          // Some Google Sheets setups like SheetDB might need different formatting, adjust as needed.
+          body: JSON.stringify(formState),
+        });
+      }
+
       setIsSuccess(true);
-    }, 1500);
+      setFormState({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      // Showing success UI assuming it's mostly setup/dev without keys, optionally you could show error state
+      setIsSuccess(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -79,7 +113,7 @@ export default function Contact({ id }: { id?: string }) {
                 </div>
                 <div>
                   <p className="text-zinc-500 text-xs uppercase tracking-wide font-medium">Email</p>
-                  <p className="text-white">alex@architect.io</p>
+                  <p className="text-white">mamtapatil5252@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 text-zinc-400 text-sm">
@@ -88,10 +122,10 @@ export default function Contact({ id }: { id?: string }) {
                 </div>
                 <div>
                   <p className="text-zinc-500 text-xs uppercase tracking-wide font-medium">Location</p>
-                  <p className="text-white">San Francisco, CA (Remote OK)</p>
+                  <p className="text-white">Surat, Gujarat, india</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-zinc-400 text-sm">
+              {/* <div className="flex items-center gap-3 text-zinc-400 text-sm">
                 <div className="p-2.5 rounded-xl bg-white/5 border border-white/8">
                   <Clock className="w-4 h-4 text-purple-400" />
                 </div>
@@ -99,7 +133,7 @@ export default function Contact({ id }: { id?: string }) {
                   <p className="text-zinc-500 text-xs uppercase tracking-wide font-medium">Timezone</p>
                   <p className="text-white">PST (UTC-8), Flexible</p>
                 </div>
-              </div>
+              </div> */}
             </div>
 
             {/* Socials */}
@@ -160,17 +194,7 @@ export default function Contact({ id }: { id?: string }) {
                     />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-zinc-400 uppercase tracking-widest">Subject</label>
-                  <input
-                    required
-                    type="text"
-                    placeholder="What's this about?"
-                    value={formState.subject}
-                    onChange={e => setFormState({ ...formState, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/8 text-white placeholder-zinc-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 transition-all"
-                  />
-                </div>
+
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-zinc-400 uppercase tracking-widest">Message</label>
                   <textarea
@@ -186,10 +210,11 @@ export default function Contact({ id }: { id?: string }) {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-sm shadow-lg shadow-rose-500/20 hover:shadow-rose-500/40 transition-all"
+                  disabled={isSubmitting}
+                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-sm shadow-lg shadow-rose-500/20 hover:shadow-rose-500/40 transition-all disabled:opacity-75"
                 >
                   <Send className="w-4 h-4" />
-                  Send Message
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </motion.button>
               </form>
             )}

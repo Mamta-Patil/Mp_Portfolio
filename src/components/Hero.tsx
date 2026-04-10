@@ -53,7 +53,7 @@ const codeLines = [
   { tokens: [{ c: "text-white", t: "  ];" }] },
   { tokens: [{ c: "text-violet-400", t: "  return" }, { c: "text-white", t: " (" }] },
   { tokens: [{ c: "text-white", t: "    <" }, { c: "text-cyan-400", t: "Portfolio" }] },
-  { tokens: [{ c: "text-sky-300", t: "      name" }, { c: "text-white", t: '=' }, { c: "text-amber-300", t: '"Alex Rivera"' }] },
+  { tokens: [{ c: "text-sky-300", t: "      name" }, { c: "text-white", t: '=' }, { c: "text-amber-300", t: '"Mamta Patil"' }] },
   { tokens: [{ c: "text-sky-300", t: "      role" }, { c: "text-white", t: '=' }, { c: "text-amber-300", t: '"Full Stack"' }] },
   { tokens: [{ c: "text-sky-300", t: "      open" }, { c: "text-white", t: '=' }, { c: "text-violet-400", t: "{true}" }] },
   { tokens: [{ c: "text-white", t: "    />" }] },
@@ -263,25 +263,29 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-12 w-full sm:w-auto">
-              <Link
-                href="/projects"
+              <a
+                href={process.env.NEXT_PUBLIC_RESUME_LINK || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm text-white overflow-hidden transition-all
                   bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500
                   shadow-[0_0_30px_rgba(99,102,241,0.35)] hover:shadow-[0_0_50px_rgba(99,102,241,0.55)]"
               >
                 {/* Shimmer */}
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/contact"
+                <span>View Resume</span>
+                <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+              <button
+                onClick={() => {
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="glass-card inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm text-zinc-200
-                  hover:bg-white/[0.07] hover:text-white hover:border-white/15 transition-all"
+                  hover:bg-white/[0.07] hover:text-white hover:border-white/15 transition-all cursor-pointer"
               >
-                <ExternalLink className="w-4 h-4" />
+                <Terminal className="w-4 h-4" />
                 Contact Me
-              </Link>
+              </button>
             </motion.div>
 
             {/* Tech Ecosystem */}

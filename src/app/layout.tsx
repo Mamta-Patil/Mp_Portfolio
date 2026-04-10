@@ -11,13 +11,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Rivera — Full Stack Developer | Architect.io",
+  title: "Mamta Patil — Full Stack Developer",
   description:
     "Full Stack Developer specializing in Next.js, TypeScript, and scalable web architecture. Building performant, beautiful digital products.",
   keywords: ["Full Stack Developer", "Next.js", "React", "TypeScript", "Portfolio"],
-  authors: [{ name: "Alex Rivera" }],
+  authors: [{ name: "Mamta Patil" }],
   openGraph: {
-    title: "Alex Rivera — Full Stack Developer",
+    title: "Mamta Patil — Full Stack Developer",
     description: "Building scalable, modern web applications with a focus on performance and design.",
     type: "website",
   },
