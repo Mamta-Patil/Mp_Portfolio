@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Star, GitFork } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Github } from "./Icons";
 
 const projects = [
@@ -101,7 +101,7 @@ export default function Projects({ id }: { id?: string }) {
             </span>
           </h1>
           <p className="text-zinc-400 max-w-2xl mx-auto text-lg font-light">
-            A curated collection of products, tools, and open-source projects I've built and shipped.
+            A curated collection of products, tools, and open-source projects I&apos;ve built and shipped.
           </p>
         </motion.div>
 

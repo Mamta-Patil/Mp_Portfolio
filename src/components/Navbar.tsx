@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Terminal, Moon, X, Menu } from "lucide-react";
+import { Terminal, X, Menu } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const navLinks = [
@@ -59,7 +58,7 @@ export default function Navbar() {
     <nav className="w-full sticky top-0 z-50 backdrop-blur-xl bg-[#0A0A0E]/80 border-b border-white/5 shadow-2xl">
       <div className="flex items-center justify-between py-4 max-w-7xl mx-auto px-6 lg:px-8">
         {/* Brand */}
-        <button onClick={(e) => handleLinkClick(e as any, "#home")} className="flex items-center gap-2 group cursor-pointer">
+        <button onClick={(e) => handleLinkClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, "#home")} className="flex items-center gap-2 group cursor-pointer">
           <Terminal className="text-purple-500 group-hover:text-purple-400 transition-colors w-5 h-5" />
           <span className="text-white font-bold tracking-widest text-sm">ARCHITECT.IO</span>
         </button>
@@ -87,9 +86,6 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-3">
-          <button aria-label="Toggle Dark Mode" className="hidden sm:flex text-zinc-500 hover:text-white transition-colors">
-            <Moon className="w-5 h-5" />
-          </button>
           {/* Mobile menu toggle */}
           <button
             aria-label="Open Menu"

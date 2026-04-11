@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Send, Mail, MapPin, Clock } from "lucide-react";
-import { Github, Linkedin, Twitter } from "./Icons";
+import { Send, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin } from "./Icons";
 import { useState } from "react";
 import emailjs from '@emailjs/browser';
 
@@ -77,7 +77,7 @@ export default function Contact({ id }: { id?: string }) {
             Get In Touch
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-            Let's Build Something{" "}
+            Let&apos;s Build Something{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-400 to-orange-400">
               Great Together
             </span>
@@ -163,7 +163,7 @@ export default function Contact({ id }: { id?: string }) {
               >
                 <div className="text-5xl">🎉</div>
                 <h3 className="text-white font-bold text-2xl">Message Sent!</h3>
-                <p className="text-zinc-400 font-light">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+                <p className="text-zinc-400 font-light">Thanks for reaching out. I&apos;ll get back to you within 24 hours.</p>
                 <button onClick={() => setIsSuccess(false)} className="mt-4 px-6 py-2.5 rounded-xl text-sm font-medium border border-white/10 text-zinc-300 hover:bg-white/5 transition-all">
                   Send Another
                 </button>

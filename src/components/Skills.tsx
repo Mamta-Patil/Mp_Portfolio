@@ -1,10 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Database, Hexagon, Layers, Server, Table, 
-  Workflow, GitBranch, Code2, Zap, Triangle 
-} from "lucide-react";
+import { Zap, Triangle } from "lucide-react";
 
 const techStack = [
   { name: "HTML5", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", bg: "bg-orange-500/10" },
@@ -70,7 +67,7 @@ export default function Skills({ id }: { id?: string }) {
               Tech <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">Stack</span>
             </h2>
             <p className="text-zinc-400 max-w-xl lg:mx-auto text-[13px] sm:text-sm font-light leading-relaxed">
-              A curated selection of technologies I've mastered to build high-performance, secure, and user-centric web applications.
+              A curated selection of technologies I&apos;ve mastered to build high-performance, secure, and user-centric web applications.
             </p>
           </motion.div>
 

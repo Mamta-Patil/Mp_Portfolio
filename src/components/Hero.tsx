@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import Link from "next/link";
 import {
-  ArrowRight,
   Sparkles,
   GitBranch,
   Zap,
@@ -235,7 +233,7 @@ export default function Hero() {
             {/* Headline */}
             <motion.div variants={fadeUp} className="mb-6">
               <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-black tracking-[-0.03em] text-white leading-[1.05]">
-                Hi, I'm{" "}
+                Hi, I&apos;m{" "}
                 <span className="relative inline-block">
                   <span className="gradient-text">Mamta Patil</span>
                   {/* Underline glow */}

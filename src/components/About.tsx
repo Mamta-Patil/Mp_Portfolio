@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -43,7 +43,7 @@ export default function About({ id }: { id?: string }) {
 
           <motion.div variants={fadeUp} className="bg-[#101016] p-8 sm:p-10 rounded-[28px] overflow-hidden shadow-2xl">
             <p className="text-zinc-300 text-[15px] sm:text-base leading-[1.8] font-light mb-8">
-              I'm a passionate Full Stack Developer with 5+ years of experience building digital products. 
+              I&apos;m a passionate Full Stack Developer with 5+ years of experience building digital products. 
               I specialize in turning complex problems into simple, beautiful, and scalable solutions.
             </p>
             
