@@ -41,18 +41,6 @@ export default function Contact({ id }: { id?: string }) {
         );
       }
 
-      // Google Sheets integration (e.g. using a Google Apps Script Web App URL or similar service)
-      if (process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL) {
-        await fetch(process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          // Some Google Sheets setups like SheetDB might need different formatting, adjust as needed.
-          body: JSON.stringify(formState),
-        });
-      }
-
       setIsSuccess(true);
       setFormState({ name: "", email: "", message: "" });
     } catch (error) {
